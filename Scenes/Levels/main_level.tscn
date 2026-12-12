@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bofrep8inr7kg"]
+
+[ext_resource type="Script" uid="uid://cf587uyjqscsp" path="res://Scripts/LevelController.gd" id="1_s08vq"]
+[ext_resource type="Script" uid="uid://682d2krs2mpy" path="res://Scripts/GridSystem.gd" id="2_tgb3g"]
+[ext_resource type="PackedScene" uid="uid://bfm2bi1cc6jli" path="res://Scenes/Enemies/BaseEnemy.tscn" id="2_vl75t"]
+[ext_resource type="Script" uid="uid://b1m53pev8ertq" path="res://Scripts/IsometricCameraRig.gd" id="3_vl75t"]
+
+[sub_resource type="Environment" id="Environment_o3eya"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vl75t"]
+size = Vector3(1.9, 0.12, 1.9)
+
+[node name="MainLevel" type="Node3D" unique_id=1885844030 node_paths=PackedStringArray("grid_system", "camera_rig", "cursor_mesh")]
+script = ExtResource("1_s08vq")
+grid_system = NodePath("GridSystem")
+camera_rig = NodePath("IsometricCameraRig")
+cursor_mesh = NodePath("TileCursor")
+test_enemy_scene = ExtResource("2_vl75t")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=83810726]
+transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1748589237]
+environment = SubResource("Environment_o3eya")
+
+[node name="GridSystem" type="Node3D" parent="." unique_id=1161734048]
+script = ExtResource("2_tgb3g")
+
+[node name="IsometricCameraRig" type="Node3D" parent="." unique_id=1085841363]
+script = ExtResource("3_vl75t")
+metadata/_custom_type_script = "uid://b1m53pev8ertq"
+
+[node name="CameraTilt" type="Node3D" parent="IsometricCameraRig" unique_id=1287583397]
+transform = Transform3D(1, 0, 0, 0, 0.8161376, 0.5778576, 0, -0.5778576, 0.8161376, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="IsometricCameraRig/CameraTilt" unique_id=884122995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+projection = 1
+size = 18.0
+
+[node name="TileCursor" type="MeshInstance3D" parent="." unique_id=784756286]
+mesh = SubResource("BoxMesh_vl75t")

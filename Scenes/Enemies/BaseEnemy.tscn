@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bfm2bi1cc6jli"]
+
+[ext_resource type="Script" uid="uid://126123c0cun6" path="res://Components/HealthComponent.gd" id="1_3kqih"]
+[ext_resource type="Script" uid="uid://bp1a12u87v85c" path="res://Scripts/Enemy.gd" id="1_h8b0u"]
+[ext_resource type="Script" uid="uid://bfdeh8su373gp" path="res://Components/HurtboxComponent.gd" id="2_h8b0u"]
+[ext_resource type="Script" uid="uid://df2xksefk0rk3" path="res://Components/PathMoverComponent.gd" id="3_425oj"]
+[ext_resource type="Script" uid="uid://cjxj1nbef3ce5" path="res://Components/BountyComponent.gd" id="4_iocll"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_d1cva"]
+radius = 0.35
+height = 0.9
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dvkj7"]
+radius = 0.4
+height = 1.0
+
+[node name="BaseEnemy" type="Node3D" unique_id=2131088378 node_paths=PackedStringArray("health", "hurtbox", "mover", "bounty")]
+script = ExtResource("1_h8b0u")
+health = NodePath("HealthComponent")
+hurtbox = NodePath("HealthComponent/HurtboxComponent")
+mover = NodePath("PathMoverComponent")
+bounty = NodePath("BountyComponent")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=349746042]
+mesh = SubResource("CapsuleMesh_d1cva")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1720241670]
+script = ExtResource("1_3kqih")
+metadata/_custom_type_script = "uid://126123c0cun6"
+
+[node name="HurtboxComponent" type="Area3D" parent="HealthComponent" unique_id=993436381]
+script = ExtResource("2_h8b0u")
+metadata/_custom_type_script = "uid://bfdeh8su373gp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HealthComponent/HurtboxComponent" unique_id=304563550]
+shape = SubResource("CapsuleShape3D_dvkj7")
+
+[node name="BountyComponent" type="Node" parent="." unique_id=2112622499]
+script = ExtResource("4_iocll")
+metadata/_custom_type_script = "uid://cjxj1nbef3ce5"
+
+[node name="PathMoverComponent" type="Node" parent="." unique_id=1826073131 node_paths=PackedStringArray("body")]
+script = ExtResource("3_425oj")
+body = NodePath("..")
+metadata/_custom_type_script = "uid://df2xksefk0rk3"
